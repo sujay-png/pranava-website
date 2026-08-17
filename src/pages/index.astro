@@ -1,0 +1,411 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Logo from "../components/Logo.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+import gowriHero from "../assets/images/gowri-hero.jpg";
+import pearlLobby from "../assets/images/pearl-lobby.jpg";
+
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+
+const totalUnits = projects.reduce((sum, p) => {
+  const n = parseInt(p.data.units.replace(/[^0-9]/g, ""), 10);
+  return sum + (Number.isFinite(n) ? n : 0);
+}, 0);
+
+const standards = [
+  {
+    n: "01",
+    title: "Structural Integrity",
+    text: "Reinforced RCC framing, laterite stone walling, and double-plastered, chemically water-proofed exteriors form the bones of every Pranava address.",
+  },
+  {
+    n: "02",
+    title: "Considered Interiors",
+    text: "Vitrified and granite flooring, veneer and melamine-finished doors, digital wall tiles — finishes chosen for how they age, not just how they photograph.",
+  },
+  {
+    n: "03",
+    title: "Everyday Amenities",
+    text: "Automated elevators, sound-proofed backup power, surveillance, gymnasiums and recreational spaces — comfort that runs quietly in the background.",
+  },
+  {
+    n: "04",
+    title: "Considered Handover",
+    text: "Rainwater harvesting, dual water supply, meticulous fit and finish — every home is inspected and handed over ready to live in.",
+  },
+];
+---
+
+<Layout title="Pranava Builders & Developers">
+  <section class="hero">
+    <div class="hero__media" data-parallax="0.12">
+      <Image src={gowriHero} alt="Lotus Gowri Shankar tower by Pranava Builders & Developers" width={1600} height={2200} priority />
+    </div>
+    <div class="hero__scrim" aria-hidden="true"></div>
+    <div class="hero__mark" aria-hidden="true">
+      <Logo variant="icon" size={520} />
+    </div>
+
+    <div class="wrap hero__content">
+      <p class="eyebrow" data-reveal="fade" style="--reveal-delay:0.1s">Pranava Builders &amp; Developers</p>
+      <h1 class="hero__title">
+        <span class="reveal-line-mask" data-reveal="line" style="--reveal-delay:0.2s"><span class="line-inner">Where Elegance</span></span>
+        <span class="reveal-line-mask" data-reveal="line" style="--reveal-delay:0.34s"><span class="line-inner">Finds <em>Address.</em></span></span>
+      </h1>
+      <p class="hero__sub" data-reveal="up" style="--reveal-delay:0.5s">
+        We shape considered residential &amp; commercial landmarks across Mangaluru — where craft, comfort and quality are built to outlast the trend.
+      </p>
+      <div class="hero__actions" data-reveal="up" style="--reveal-delay:0.62s">
+        <a href="/projects" class="btn" data-magnetic="12">
+          View Projects <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        <a href="/about" class="btn btn--ghost">
+          About the Studio <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__scroll" aria-hidden="true">
+      <span></span>
+      <p>Scroll</p>
+    </div>
+  </section>
+
+  <section class="stats section--tight">
+    <div class="wrap stats__grid" data-stagger data-stagger-step="0.1">
+      <div class="stat" data-reveal="up">
+        <span class="stat__num" data-counter={projects.length}>0</span>
+        <p>Landmark Addresses</p>
+      </div>
+      <div class="stat" data-reveal="up">
+        <span class="stat__num" data-counter={totalUnits}>0</span>
+        <p>Homes In Progress</p>
+      </div>
+      <div class="stat" data-reveal="up">
+        <span class="stat__num" data-counter="25">0</span>
+        <p>Storeys at Peak</p>
+      </div>
+      <div class="stat" data-reveal="up">
+        <span class="stat__num-text">Mangaluru</span>
+        <p>Where We Build</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="philosophy section section--panel">
+    <div class="wrap philosophy__grid">
+      <div data-reveal="up">
+        <p class="eyebrow">Our Philosophy</p>
+        <h2 class="philosophy__title">Built with intention, delivered with integrity.</h2>
+      </div>
+      <div class="philosophy__copy" data-reveal="up" style="--reveal-delay:0.12s">
+        <p>
+          Every Pranava address begins with a simple belief: that where you live should feel
+          considered in every detail — from the structural bones to the last coat of paint.
+          We've shaped mixed-use and residential landmarks
+          across Mangaluru's most desired neighbourhoods.
+        </p>
+        <p>
+          Reinforced structures, honest materials, and finishes chosen to age well — each project
+          carries the same standard, whether it's a family's first home or a storefront on a busy
+          high street. We build the kind of quality you only notice years later, when everything
+          still works exactly as it should.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="works section">
+    <div class="wrap">
+      <div class="works__head" data-reveal="up">
+        <div>
+          <p class="eyebrow">Selected Works</p>
+          <h2>Landmarks in Progress</h2>
+        </div>
+        <a href="/projects" class="btn btn--ghost works__all">
+          View All Projects <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+
+      <div class="works__grid">
+        {projects.map((project, i) => (
+          <ProjectCard project={project} index={i} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="standards section section--warm">
+    <div class="wrap">
+      <div class="standards__head" data-reveal="up">
+        <p class="eyebrow">The Pranava Standard</p>
+        <h2>What goes into every address.</h2>
+      </div>
+      <div class="standards__list">
+        {standards.map((s, i) => (
+          <div class="standards__row" data-reveal="up" style={`--reveal-delay:${i * 0.08}s`}>
+            <span class="standards__n">{s.n}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+
+</Layout>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    background: var(--bg-void);
+  }
+  .hero__media {
+    position: absolute;
+    inset: -8% 0;
+    z-index: 0;
+  }
+  .hero__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 20%;
+  }
+  .hero__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(10, 9, 6, 0.35) 0%, rgba(10, 9, 6, 0.55) 45%, rgba(10, 9, 6, 0.96) 92%),
+      linear-gradient(90deg, rgba(10, 9, 6, 0.55) 0%, rgba(10, 9, 6, 0.05) 45%);
+    z-index: 1;
+  }
+  .hero__mark {
+    position: absolute;
+    right: -6%;
+    top: 8%;
+    opacity: 0.07;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .hero__content {
+    position: relative;
+    z-index: 2;
+    padding-bottom: clamp(4rem, 9vw, 7rem);
+    padding-top: 9rem;
+  }
+  .hero__title {
+    font-size: clamp(2.6rem, 7.2vw, 5.6rem);
+    font-weight: 400;
+    margin-top: 1.1rem;
+    max-width: 16ch;
+  }
+  .reveal-line-mask {
+    display: block;
+    overflow: hidden;
+  }
+  .line-inner {
+    display: block;
+  }
+  .hero__title em {
+    font-style: italic;
+    color: var(--gold-2);
+    font-weight: 400;
+  }
+  .hero__sub {
+    margin-top: 1.6rem;
+    max-width: 42ch;
+    color: var(--ink-soft);
+    font-size: 1.02rem;
+    line-height: 1.7;
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    margin-top: 2.4rem;
+  }
+  .hero__scroll {
+    position: absolute;
+    right: var(--gutter);
+    bottom: 2.4rem;
+    z-index: 2;
+    display: none;
+    align-items: center;
+    gap: 0.7rem;
+    color: var(--ink-faint);
+  }
+  .hero__scroll span {
+    width: 1px;
+    height: 42px;
+    background: linear-gradient(180deg, var(--gold-2), transparent);
+  }
+  .hero__scroll p {
+    writing-mode: vertical-rl;
+    font-size: 0.68rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+
+  .stats {
+    border-bottom: 1px solid var(--hairline);
+  }
+  .stats__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat__num,
+  .stat__num-text {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    color: var(--gold-2);
+    line-height: 1;
+  }
+  .stat p {
+    margin-top: 0.6rem;
+    font-size: 0.76rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .philosophy__grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .philosophy__title {
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    font-weight: 400;
+    margin-top: 1.2rem;
+    max-width: 14ch;
+  }
+  .philosophy__copy p {
+    color: var(--ink-soft);
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+  .philosophy__copy p + p {
+    margin-top: 1.2rem;
+  }
+
+  .works__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+  .works__head h2 {
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    font-weight: 400;
+    margin-top: 0.8rem;
+  }
+  .works__all {
+    margin-bottom: 0.3rem;
+  }
+  .works__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .standards__head h2 {
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    font-weight: 400;
+    margin-top: 0.8rem;
+    max-width: 16ch;
+  }
+  .standards__list {
+    margin-top: 3rem;
+    border-top: 1px solid var(--hairline);
+  }
+  .standards__row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.4rem 1.6rem;
+    padding-block: 1.8rem;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .standards__n {
+    font-family: var(--font-mark);
+    color: var(--gold-3);
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+  }
+  .standards__row h3 {
+    grid-column: 2;
+    font-size: 1.25rem;
+    font-weight: 500;
+  }
+  .standards__row p {
+    grid-column: 2;
+    color: var(--ink-muted);
+    font-size: 0.94rem;
+    line-height: 1.7;
+    max-width: 62ch;
+  }
+
+  .feature-strip {
+    position: relative;
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+  }
+  .feature-strip__media {
+    position: absolute;
+    inset: 0;
+  }
+  .feature-strip__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .feature-strip::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(10, 9, 6, 0.92) 0%, rgba(10, 9, 6, 0.65) 55%, rgba(10, 9, 6, 0.35) 100%);
+  }
+  .feature-strip__content {
+    position: relative;
+    z-index: 1;
+    max-width: 40ch;
+    padding-block: 5rem;
+  }
+  .feature-strip__content h2 {
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    font-weight: 400;
+    margin-top: 0.9rem;
+  }
+  .feature-strip__text {
+    margin-top: 1.3rem;
+    color: var(--ink-soft);
+    line-height: 1.75;
+  }
+  .feature-strip .btn {
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 640px) {
+    .hero__scroll { display: flex; }
+  }
+  @media (min-width: 780px) {
+    .philosophy__grid {
+      grid-template-columns: 1fr 1.1fr;
+    }
+    .works__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

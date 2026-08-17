@@ -1,0 +1,607 @@
+---
+import { getCollection, render } from "astro:content";
+import { Image } from "astro:assets";
+import Layout from "../../layouts/Layout.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+
+const allProjects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const otherProject = allProjects.find((p) => p.id !== project.id);
+---
+
+<Layout title={data.name} description={data.summary}>
+  <section class="p-hero">
+    <div class="p-hero__media">
+      <Image src={data.heroImage} alt={data.heroImageAlt} width={1800} height={1500} priority />
+    </div>
+    <div class="p-hero__scrim" aria-hidden="true"></div>
+    <div class="wrap p-hero__content">
+      <a href="/projects" class="p-hero__back" data-reveal="fade">
+        <span aria-hidden="true">&larr;</span> All Projects
+      </a>
+      <p class="eyebrow" data-reveal="fade" style="--reveal-delay:0.08s">{data.category} &middot; {data.location}</p>
+      <h1 data-reveal="up" style="--reveal-delay:0.16s">{data.name}</h1>
+      <p class="p-hero__tagline" data-reveal="up" style="--reveal-delay:0.26s">{data.tagline}</p>
+    </div>
+  </section>
+
+  <section class="p-facts section--tight">
+    <div class="wrap p-facts__grid" data-stagger data-stagger-step="0.08">
+      {data.quickFacts.map((f) => (
+        <div class="p-fact" data-reveal="up">
+          <span class="p-fact__value">{f.value}</span>
+          <span class="p-fact__label">{f.label}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="p-overview section">
+    <div class="wrap p-overview__grid">
+      <div class="p-overview__media img-reveal" data-reveal="fade">
+        <Image src={data.gallery[1]?.src ?? data.heroImage} alt={data.gallery[1]?.alt ?? data.heroImageAlt} width={900} height={1100} />
+      </div>
+      <div class="p-overview__copy">
+        <p class="eyebrow" data-reveal="up">Overview</p>
+        <h2 data-reveal="up" style="--reveal-delay:0.08s">{data.summary}</h2>
+        <div class="p-overview__prose" data-reveal="up" style="--reveal-delay:0.16s">
+          <Content />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="p-highlights section section--panel">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal="up">Highlights</p>
+      <h2 data-reveal="up" style="--reveal-delay:0.08s">Designed for everyday living.</h2>
+
+      <div class="p-highlights__groups">
+        {data.highlightGroups.map((group, gi) => (
+          <div class="p-highlights__group">
+            {group.group && <h3 data-reveal="up">{group.group}</h3>}
+            <ul data-stagger data-stagger-step="0.05">
+              {group.items.map((item) => (
+                <li data-reveal="up">
+                  <span class="p-check" aria-hidden="true">&#10003;</span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="p-specs section">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal="up">Specifications</p>
+      <h2 data-reveal="up" style="--reveal-delay:0.08s">Built to last, finished to impress.</h2>
+
+      <div class="p-accordion">
+        {data.specGroups.map((group, gi) => {
+          const panelId = `spec-panel-${gi}`;
+          return (
+            <div class="p-accordion__item" data-reveal="up" style={`--reveal-delay:${gi * 0.08}s`}>
+              <button
+                type="button"
+                class="p-accordion__trigger"
+                data-accordion-trigger
+                aria-expanded={gi === 0 ? "true" : "false"}
+                aria-controls={panelId}
+              >
+                <span>{group.group ?? "Specifications"}</span>
+                <span class="p-accordion__plus" aria-hidden="true">+</span>
+              </button>
+              <div class={`p-accordion__panel ${gi === 0 ? "is-open" : ""}`} id={panelId}>
+                <div class="p-accordion__inner">
+                  <ul>
+                    {group.items.map((item) => <li>{item}</li>)}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  {data.unitMixGroups && data.unitMixGroups.length > 0 && (
+    <section class="p-units section section--warm">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal="up">Unit Mix</p>
+        <h2 data-reveal="up" style="--reveal-delay:0.08s">Configurations &amp; saleable area.</h2>
+
+        <div class="p-units__tables">
+          {data.unitMixGroups.map((group, gi) => (
+            <div class="p-units__table-wrap" data-reveal="up" style={`--reveal-delay:${gi * 0.1}s`}>
+              <h3>{group.group}</h3>
+              <table class="p-units__table">
+                <thead>
+                  <tr>
+                    <th>Sl No</th>
+                    <th>Type</th>
+                    <th>Saleable Area</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {group.rows.map((row) => (
+                    <tr>
+                      <td>{row.sl}</td>
+                      <td>{row.type}</td>
+                      <td>{row.area}</td>
+                    </tr>
+                  ))}
+                </tbody>
+                {group.total && (
+                  <tfoot>
+                    <tr>
+                      <td colspan="2">Total</td>
+                      <td>{group.total}</td>
+                    </tr>
+                  </tfoot>
+                )}
+              </table>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="p-gallery section">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal="up">Gallery</p>
+      <h2 data-reveal="up" style="--reveal-delay:0.08s">A closer look inside.</h2>
+
+      <div class="p-gallery__grid" data-stagger data-stagger-step="0.07">
+        {data.gallery.map((g) => (
+          <a href="#" class="p-gallery__item img-reveal" data-lightbox data-reveal="scale">
+            <Image src={g.src} alt={g.alt} width={800} height={950} />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {data.locationPerks && data.locationPerks.length > 0 && (
+    <section class="p-location section section--panel">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal="up">Prime Location</p>
+        <h2 data-reveal="up" style="--reveal-delay:0.08s">Everything nearby, nothing far.</h2>
+
+        <div class="p-location__grid" data-stagger data-stagger-step="0.07">
+          {data.locationPerks.map((group) => (
+            <div class="p-location__group" data-reveal="up">
+              <h3>{group.group}</h3>
+              <ul>
+                {group.items.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="p-cta section--tight">
+    <div class="wrap p-cta__inner" data-reveal="up">
+      <div>
+        <p class="eyebrow">Interested in {data.name}?</p>
+        <h2>Let&rsquo;s talk about your new address.</h2>
+      </div>
+      <a href={`/contact?project=${project.id}`} class="btn" data-magnetic="12">
+        Enquire About This Project <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  </section>
+
+  {otherProject && (
+    <section class="p-next">
+      <a href={`/projects/${otherProject.id}`} class="p-next__link">
+        <div class="p-next__media">
+          <Image src={otherProject.data.cardImage ?? otherProject.data.heroImage} alt={otherProject.data.heroImageAlt} width={1800} height={900} />
+        </div>
+        <div class="wrap p-next__content">
+          <p class="eyebrow">Next Address</p>
+          <h2>{otherProject.data.name}</h2>
+          <span class="btn btn--ghost">
+            View Project <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+          </span>
+        </div>
+      </a>
+    </section>
+  )}
+</Layout>
+
+<style>
+  .p-hero {
+    position: relative;
+    min-height: 90svh;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+  .p-hero__media {
+    position: absolute;
+    inset: 0;
+  }
+  .p-hero__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .p-hero__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(10, 9, 6, 0.3) 0%, rgba(10, 9, 6, 0.5) 50%, rgba(10, 9, 6, 0.96) 94%);
+  }
+  .p-hero__content {
+    position: relative;
+    z-index: 1;
+    padding-block: 8rem 4rem;
+  }
+  .p-hero__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    margin-bottom: 2rem;
+    transition: color var(--dur-fast);
+  }
+  .p-hero__back:hover {
+    color: var(--gold-2);
+  }
+  .p-hero h1 {
+    font-size: clamp(2.8rem, 8vw, 6rem);
+    font-weight: 400;
+    margin-top: 1rem;
+  }
+  .p-hero__tagline {
+    margin-top: 1rem;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    color: var(--gold-2);
+  }
+
+  .p-facts {
+    border-bottom: 1px solid var(--hairline);
+  }
+  .p-facts__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+  .p-fact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .p-fact__value {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 2.6vw, 1.8rem);
+    color: var(--ink);
+  }
+  .p-fact__label {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .p-overview__grid {
+    display: grid;
+    gap: 3rem;
+  }
+  .p-overview__media {
+    aspect-ratio: 4/5;
+  }
+  .p-overview__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .p-overview__copy h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 400;
+    margin-top: 1rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  .p-overview__prose {
+    margin-top: 1.8rem;
+    color: var(--ink-muted);
+  }
+  .p-overview__prose :global(p) {
+    line-height: 1.85;
+    margin-bottom: 1.1rem;
+  }
+
+  .p-highlights h2,
+  .p-specs h2,
+  .p-units h2,
+  .p-gallery h2,
+  .p-location h2 {
+    font-size: clamp(1.9rem, 4vw, 2.5rem);
+    font-weight: 400;
+    margin-top: 0.8rem;
+    max-width: 20ch;
+    margin-bottom: 3rem;
+  }
+
+  .p-highlights__groups {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .p-highlights__group h3 {
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold-2);
+    margin-bottom: 1.2rem;
+  }
+  .p-highlights__group ul {
+    display: grid;
+    gap: 0.9rem;
+  }
+  .p-highlights__group li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  .p-check {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    color: #17130c;
+    background: var(--gold-gradient);
+    border-radius: 50%;
+    margin-top: 0.15rem;
+  }
+
+  .p-accordion {
+    border-top: 1px solid var(--hairline);
+  }
+  .p-accordion__item {
+    border-bottom: 1px solid var(--hairline);
+  }
+  .p-accordion__trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 1.5rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 2vw, 1.35rem);
+    text-align: left;
+  }
+  .p-accordion__plus {
+    font-size: 1.6rem;
+    color: var(--gold-2);
+    transition: transform var(--dur-fast) var(--ease-soft);
+    font-weight: 300;
+  }
+  .p-accordion__trigger[aria-expanded="true"] .p-accordion__plus {
+    transform: rotate(45deg);
+  }
+  .p-accordion__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.5s var(--ease-soft);
+  }
+  .p-accordion__panel.is-open {
+    grid-template-rows: 1fr;
+  }
+  .p-accordion__inner {
+    overflow: hidden;
+  }
+  .p-accordion__inner ul {
+    padding-bottom: 1.8rem;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .p-accordion__inner li {
+    position: relative;
+    padding-left: 1.3rem;
+    color: var(--ink-muted);
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+  .p-accordion__inner li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 5px;
+    height: 5px;
+    background: var(--gold-2);
+    border-radius: 50%;
+  }
+
+  .p-units__tables {
+    display: grid;
+    gap: 3rem;
+  }
+  .p-units__table-wrap h3 {
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    color: var(--gold-2);
+    margin-bottom: 1.2rem;
+  }
+  .p-units__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  .p-units__table th {
+    text-align: left;
+    padding: 0.8rem 1rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    border-bottom: 1px solid var(--hairline-strong);
+  }
+  .p-units__table td {
+    padding: 0.75rem 1rem;
+    color: var(--ink-soft);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .p-units__table tbody tr {
+    transition: background var(--dur-fast);
+  }
+  .p-units__table tbody tr:hover {
+    background: rgba(217, 169, 59, 0.06);
+  }
+  .p-units__table tfoot td {
+    font-weight: 600;
+    color: var(--gold-2);
+    border-bottom: none;
+    border-top: 1px solid var(--hairline-strong);
+  }
+
+  .p-gallery__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+  }
+  .p-gallery__item {
+    display: block;
+    aspect-ratio: 4/5;
+    cursor: zoom-in;
+  }
+  .p-gallery__item :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s var(--ease-out);
+  }
+  .p-gallery__item:hover :global(img) {
+    transform: scale(1.06);
+  }
+
+  .p-location__grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .p-location__group h3 {
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+    color: var(--gold-2);
+    margin-bottom: 1rem;
+  }
+  .p-location__group ul {
+    display: grid;
+    gap: 0.55rem;
+  }
+  .p-location__group li {
+    color: var(--ink-muted);
+    font-size: 0.88rem;
+    padding-left: 1rem;
+    position: relative;
+  }
+  .p-location__group li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 4px;
+    height: 4px;
+    background: var(--gold-3);
+  }
+
+  .p-cta__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding-block: 2rem;
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .p-cta__inner h2 {
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    font-weight: 400;
+    margin-top: 0.5rem;
+    max-width: 20ch;
+  }
+
+  .p-next {
+    position: relative;
+    min-height: 60vh;
+    display: flex;
+  }
+  .p-next__link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    color: inherit;
+  }
+  .p-next__media {
+    position: absolute;
+    inset: 0;
+  }
+  .p-next__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s var(--ease-out);
+  }
+  .p-next__link:hover .p-next__media :global(img) {
+    transform: scale(1.05);
+  }
+  .p-next::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(10, 9, 6, 0.55), rgba(10, 9, 6, 0.9));
+  }
+  .p-next__content {
+    position: relative;
+    z-index: 1;
+    padding-block: 4rem;
+  }
+  .p-next__content h2 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 400;
+    margin-top: 0.6rem;
+    margin-bottom: 1.6rem;
+  }
+
+  @media (min-width: 640px) {
+    .p-facts__grid { grid-template-columns: repeat(5, 1fr); }
+    .p-gallery__grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (min-width: 780px) {
+    .p-overview__grid { grid-template-columns: 0.9fr 1.1fr; align-items: center; }
+    .p-highlights__groups { grid-template-columns: repeat(2, 1fr); }
+    .p-units__tables { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .p-location__grid { grid-template-columns: repeat(3, 1fr); }
+    .p-cta__inner { flex-direction: row; align-items: center; }
+  }
+</style>

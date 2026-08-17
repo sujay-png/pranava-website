@@ -1,0 +1,256 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const mapQuery = encodeURIComponent("Kushe Sadan, Near PVS Junction, K R Rao Road, Kodialbail, Mangalore 575003");
+---
+
+<Layout
+  title="Contact"
+  description="Get in touch with Pranava Builders & Developers — Mangaluru. Enquire about Lotus Pearl, Lotus Gowri Shankar, or a new project."
+>
+  <section class="ct-hero">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal="fade">Get in Touch</p>
+      <h1 data-reveal="up" style="--reveal-delay:0.1s">
+        Let&rsquo;s talk about <em>your</em> next address.
+      </h1>
+      <p class="ct-hero__sub" data-reveal="up" style="--reveal-delay:0.2s" id="ct-context">
+        Whether it's a question about Lotus Pearl, Lotus Gowri Shankar, or a project of your own —
+        send us a note and we'll get back to you shortly.
+      </p>
+    </div>
+  </section>
+
+  <section class="ct-main section--tight">
+    <div class="wrap ct-main__grid">
+      <form class="ct-form" id="enquiry-form" data-reveal="up">
+        <div class="ct-form__row">
+          <label>
+            <span>Full Name</span>
+            <input type="text" name="name" placeholder="Jane Doe" required />
+          </label>
+          <label>
+            <span>Phone Number</span>
+            <input type="tel" name="phone" placeholder="+91 00000 00000" required />
+          </label>
+        </div>
+        <div class="ct-form__row">
+          <label>
+            <span>Email Address</span>
+            <input type="email" name="email" placeholder="jane@example.com" required />
+          </label>
+          <label>
+            <span>Project of Interest</span>
+            <select name="project" id="project-select">
+              <option value="">General Enquiry</option>
+              {projects.map((p) => (
+                <option value={p.id}>{p.data.name}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <label class="ct-form__full">
+          <span>Message</span>
+          <textarea name="message" rows="5" placeholder="Tell us a little about what you're looking for..." required></textarea>
+        </label>
+        <button type="submit" class="btn" data-magnetic="10">
+          Send Enquiry <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+        </button>
+        <p class="ct-form__note" id="ct-form-note" role="status"></p>
+      </form>
+
+      <div class="ct-info" data-reveal="up" style="--reveal-delay:0.12s">
+        <div class="ct-info__block">
+          <p class="ct-info__label">Studio</p>
+          <address>
+            #305&ndash;308, 3rd Floor, Kushe Sadan,<br />
+            Near PVS Junction, K.R. Rao Road,<br />
+            Kodialbail, Mangaluru &ndash; 575003
+          </address>
+        </div>
+        <div class="ct-info__block">
+          <p class="ct-info__label">Phone</p>
+          <a href="tel:+918244257222">0824 425 7222</a>
+        </div>
+        <div class="ct-info__block">
+          <p class="ct-info__label">Email</p>
+          <a href="mailto:info@pranavabuilders.in">info@pranavabuilders.in</a>
+        </div>
+        <div class="ct-info__map">
+          <iframe
+            title="Pranava Builders & Developers office location"
+            src={`https://maps.google.com/maps?q=${mapQuery}&z=15&output=embed`}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const projectSlug = params.get("project");
+  if (projectSlug) {
+    const select = document.getElementById("project-select");
+    if (select) select.value = projectSlug;
+    const context = document.getElementById("ct-context");
+    const label = select?.selectedOptions?.[0]?.textContent;
+    if (context && label && label !== "General Enquiry") {
+      context.textContent = `You're enquiring about ${label}. Fill in your details and we'll get back to you shortly.`;
+    }
+  }
+
+  const form = document.getElementById("enquiry-form");
+  const note = document.getElementById("ct-form-note");
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const data = new FormData(form as HTMLFormElement);
+    const subject = encodeURIComponent(
+      `Enquiry — ${data.get("project") ? data.get("project") : "General"}`
+    );
+    const body = encodeURIComponent(
+      `Name: ${data.get("name")}\nPhone: ${data.get("phone")}\nEmail: ${data.get("email")}\n\n${data.get("message")}`
+    );
+    window.location.href = `mailto:info@pranavabuilders.in?subject=${subject}&body=${body}`;
+    if (note) note.textContent = "Opening your email client to send this enquiry…";
+  });
+</script>
+
+<style>
+  .ct-hero {
+    padding-block: clamp(8rem, 14vw, 11rem) clamp(2rem, 5vw, 3rem);
+  }
+  .ct-hero h1 {
+    font-size: clamp(2.4rem, 6.5vw, 4.2rem);
+    font-weight: 400;
+    margin-top: 1rem;
+    max-width: 20ch;
+  }
+  .ct-hero h1 em {
+    font-style: italic;
+    color: var(--gold-2);
+  }
+  .ct-hero__sub {
+    margin-top: 1.4rem;
+    max-width: 54ch;
+    color: var(--ink-muted);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .ct-main__grid {
+    display: grid;
+    gap: 3.5rem;
+  }
+
+  .ct-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+  }
+  .ct-form__row {
+    display: grid;
+    gap: 1.6rem;
+  }
+  .ct-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .ct-form label span {
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .ct-form input,
+  .ct-form select,
+  .ct-form textarea {
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    color: var(--ink);
+    background: var(--bg-panel);
+    border: 1px solid var(--hairline-strong);
+    padding: 0.9rem 1rem;
+    transition: border-color var(--dur-fast) var(--ease-soft);
+  }
+  .ct-form select {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--gold-2) 50%), linear-gradient(135deg, var(--gold-2) 50%, transparent 50%);
+    background-position: calc(100% - 20px) center, calc(100% - 15px) center;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+  }
+  .ct-form input:focus,
+  .ct-form select:focus,
+  .ct-form textarea:focus {
+    outline: none;
+    border-color: var(--gold-2);
+  }
+  .ct-form input::placeholder,
+  .ct-form textarea::placeholder {
+    color: var(--ink-faint);
+  }
+  .ct-form__full {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .ct-form button {
+    justify-self: flex-start;
+    margin-top: 0.5rem;
+  }
+  .ct-form__note {
+    font-size: 0.85rem;
+    color: var(--gold-2);
+    min-height: 1.2em;
+  }
+
+  .ct-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+  }
+  .ct-info__label {
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-2);
+    margin-bottom: 0.5rem;
+  }
+  .ct-info address {
+    font-style: normal;
+    color: var(--ink-muted);
+    line-height: 1.7;
+    font-size: 0.94rem;
+  }
+  .ct-info a {
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+    transition: color var(--dur-fast);
+  }
+  .ct-info a:hover {
+    color: var(--gold-2);
+  }
+  .ct-info__map {
+    aspect-ratio: 4/3;
+    border: 1px solid var(--hairline);
+    filter: grayscale(0.4) contrast(1.1) brightness(0.9);
+  }
+  .ct-info__map iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  @media (min-width: 640px) {
+    .ct-form__row { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 900px) {
+    .ct-main__grid { grid-template-columns: 1.3fr 1fr; }
+  }
+</style>

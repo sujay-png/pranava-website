@@ -1,0 +1,510 @@
+---
+import logoImage from "../assets/images/pranava-logo.png";
+
+const nav = [
+  { href: "/", label: "Home" },
+  { href: "/projects", label: "Projects" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
+
+const path = Astro.url.pathname;
+
+const isActive = (href: string) =>
+  href === "/" ? path === "/" : path.startsWith(href);
+---
+
+<header class="site-header" data-site-header>
+  <div class="wrap site-header__inner">
+
+    <!-- LOGO -->
+    <a
+      href="/"
+      class="site-header__brand"
+      aria-label="Pranava Builders & Developers — Home"
+    >
+      <img
+        src={logoImage.src}
+        alt="Pranava Builders & Developers"
+        class="site-header__logo"
+      />
+    </a>
+
+    <!-- DESKTOP NAVIGATION -->
+    <nav class="site-header__nav" aria-label="Primary">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              "site-header__link",
+              {
+                "is-active": isActive(item.href),
+              },
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <!-- DESKTOP CTA -->
+    <a
+      href="/contact"
+      class="btn site-header__cta"
+      data-magnetic="10"
+    >
+      Enquire Now
+      <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+    </a>
+
+    <!-- MOBILE MENU BUTTON -->
+    <button
+      type="button"
+      class="site-header__toggle"
+      data-menu-toggle
+      aria-label="Toggle menu"
+      aria-expanded="false"
+    >
+      <span></span>
+      <span></span>
+    </button>
+
+  </div>
+
+  <!-- MOBILE MENU -->
+  <div class="site-header__menu" data-menu-panel>
+
+    <nav class="site-header__menu-nav" aria-label="Mobile">
+      {
+        nav.map((item, i) => (
+          <a
+            href={item.href}
+            style={`--reveal-delay:${i * 0.06}s`}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <a href="/contact" class="btn">
+      Enquire Now
+      <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+    </a>
+
+  </div>
+</header>
+
+
+<style>
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.site-header {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+
+  z-index: 100;
+
+  padding-block: 1.4rem;
+
+  transition:
+    padding var(--dur-fast) var(--ease-soft),
+    background var(--dur-fast) var(--ease-soft),
+    border-color var(--dur-fast) var(--ease-soft);
+
+  border-bottom: 1px solid transparent;
+}
+
+
+/* =========================================================
+   SCROLLED HEADER
+========================================================= */
+
+.site-header.is-scrolled {
+  padding-block: 0.85rem;
+
+  background: rgba(10, 9, 6, 0.86);
+
+  backdrop-filter: blur(14px) saturate(1.1);
+
+  border-color: var(--hairline);
+}
+
+
+/* =========================================================
+   HEADER INNER
+========================================================= */
+
+.site-header__inner {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 2rem;
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.site-header__brand {
+  display: flex;
+
+  align-items: center;
+
+  flex-shrink: 0;
+
+  line-height: 0;
+}
+
+
+/*
+   PNG LOGO
+
+   The image keeps its original aspect ratio.
+   No fixed height is used.
+*/
+
+.site-header__logo {
+  display: block;
+
+  width: 110px;
+
+  height: auto;
+
+  object-fit: contain;
+}
+
+
+/* =========================================================
+   DESKTOP NAVIGATION
+========================================================= */
+
+.site-header__nav {
+  display: none;
+
+  align-items: center;
+
+  gap: 2.4rem;
+}
+
+
+/* Navigation links */
+
+.site-header__link {
+  position: relative;
+
+  font-size: 0.82rem;
+
+  font-weight: 500;
+
+  letter-spacing: 0.05em;
+
+  color: var(--ink-soft);
+
+  padding-block: 0.3rem;
+
+  transition:
+    color var(--dur-fast) var(--ease-soft);
+}
+
+
+/* Navigation underline */
+
+.site-header__link::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+
+  bottom: 0;
+
+  width: 100%;
+
+  height: 1px;
+
+  background: var(--gold-2);
+
+  transform: scaleX(0);
+
+  transform-origin: right;
+
+  transition:
+    transform var(--dur-med) var(--ease-out);
+}
+
+
+/* Hover */
+
+.site-header__link:hover,
+.site-header__link.is-active {
+  color: var(--ink);
+}
+
+
+/* Active underline */
+
+.site-header__link:hover::after,
+.site-header__link.is-active::after {
+  transform: scaleX(1);
+
+  transform-origin: left;
+}
+
+
+/* =========================================================
+   DESKTOP CTA
+========================================================= */
+
+.site-header__cta {
+  display: none;
+}
+
+
+/* =========================================================
+   MOBILE MENU BUTTON
+========================================================= */
+
+.site-header__toggle {
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  gap: 6px;
+
+  width: 30px;
+
+  height: 24px;
+
+  padding: 0;
+
+  background: transparent;
+
+  border: 0;
+
+  cursor: pointer;
+}
+
+
+.site-header__toggle span {
+  display: block;
+
+  width: 100%;
+
+  height: 1px;
+
+  background: var(--ink);
+
+  transition:
+    transform var(--dur-fast) var(--ease-soft),
+    opacity var(--dur-fast) var(--ease-soft);
+}
+
+
+/* Open hamburger */
+
+.site-header__toggle.is-open span:first-child {
+  transform:
+    translateY(3.5px)
+    rotate(45deg);
+}
+
+
+.site-header__toggle.is-open span:last-child {
+  transform:
+    translateY(-3.5px)
+    rotate(-45deg);
+}
+
+
+/* =========================================================
+   MOBILE MENU
+========================================================= */
+
+.site-header__menu {
+  position: fixed;
+
+  inset: 0;
+
+  top: 0;
+
+  background: var(--bg-void);
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 3rem;
+
+  opacity: 0;
+
+  visibility: hidden;
+
+  transform: translateY(-8px);
+
+  transition:
+    opacity var(--dur-med) var(--ease-soft),
+    transform var(--dur-med) var(--ease-soft),
+    visibility 0s linear var(--dur-med);
+
+  z-index: 99;
+}
+
+
+/* Mobile menu open */
+
+.site-header__menu.is-open {
+  opacity: 1;
+
+  visibility: visible;
+
+  transform: translateY(0);
+
+  transition-delay: 0s;
+}
+
+
+/* =========================================================
+   MOBILE NAVIGATION
+========================================================= */
+
+.site-header__menu-nav {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 1.6rem;
+}
+
+
+.site-header__menu-nav a {
+  font-family: var(--font-display);
+
+  font-size:
+    clamp(1.8rem, 6vw, 2.6rem);
+
+  color: var(--ink);
+
+  opacity: 0;
+
+  transform: translateY(14px);
+}
+
+
+/* Mobile menu animation */
+
+.site-header__menu.is-open
+.site-header__menu-nav a {
+
+  animation:
+    menu-in
+    0.6s
+    var(--ease-out)
+    forwards;
+
+  animation-delay:
+    var(--reveal-delay, 0s);
+}
+
+
+/* =========================================================
+   MOBILE MENU ANIMATION
+========================================================= */
+
+@keyframes menu-in {
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+
+}
+
+
+/* =========================================================
+   DESKTOP
+========================================================= */
+
+@media (min-width: 900px) {
+
+  .site-header__nav {
+    display: flex;
+  }
+
+  .site-header__cta {
+    display: inline-flex;
+  }
+
+  .site-header__toggle {
+    display: none;
+  }
+
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 899px) {
+
+  .site-header__logo {
+    width: 105px;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .site-header {
+    padding-block: 1rem;
+  }
+
+  .site-header.is-scrolled {
+    padding-block: 0.7rem;
+  }
+
+  .site-header__logo {
+    width: 100px;
+  }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 420px) {
+
+  .site-header__logo {
+    width: 90px;
+  }
+
+}
+
+</style>

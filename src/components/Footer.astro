@@ -1,0 +1,178 @@
+---
+import Logo from "./Logo.astro";
+
+const year = new Date().getFullYear();
+
+const nav = [
+  { href: "/", label: "Home" },
+  { href: "/projects", label: "Projects" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
+
+const projects = [
+  { href: "/projects/lotus-pearl", label: "Lotus Pearl" },
+  { href: "/projects/lotus-gowri-shankar", label: "Lotus Gowri Shankar" },
+];
+---
+
+<footer class="site-footer">
+  <div class="wrap site-footer__top" data-reveal="fade">
+    <p class="site-footer__kicker eyebrow">Start a conversation</p>
+    <h2 class="site-footer__headline">
+      Let&rsquo;s build your <em>next address.</em>
+    </h2>
+    <a href="/contact" class="btn" data-magnetic="14">
+      Get in touch
+      <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+    </a>
+  </div>
+
+  <div class="hairline wrap" style="margin-top: 3.5rem;"></div>
+
+  <div class="wrap site-footer__grid">
+    <div class="site-footer__brand">
+      <Logo variant="stacked" size={72} />
+    </div>
+
+    <div class="site-footer__col">
+      <p class="site-footer__label">Navigate</p>
+      <ul>
+        {nav.map((item) => (
+          <li><a href={item.href}>{item.label}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="site-footer__col">
+      <p class="site-footer__label">Projects</p>
+      <ul>
+        {projects.map((item) => (
+          <li><a href={item.href}>{item.label}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="site-footer__col site-footer__contact">
+      <p class="site-footer__label">Studio</p>
+      <address>
+        #305&ndash;308, 3rd Floor, Kushe Sadan,<br />
+        Near PVS Junction, K.R. Rao Road,<br />
+        Kodialbail, Mangaluru &ndash; 575003
+      </address>
+      <a href="tel:+917022278352"> +91 70222 78352</a>
+      <a href="mailto:info@pranavabuilders.com">info@pranavabuilders.com</a>
+    </div>
+  </div>
+
+  <div class="wrap site-footer__bottom">
+    <p>&copy; {year} Pranava Builders &amp; Developers. All rights reserved.</p>
+    <p class="site-footer__credit">Crafted with care, for spaces built to last.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--bg-void);
+    border-top: 1px solid var(--hairline);
+    padding-top: clamp(4rem, 8vw, 7rem);
+  }
+  .site-footer__top {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.8rem;
+  }
+  .site-footer__kicker {
+    justify-content: center;
+  }
+  .site-footer__kicker::before {
+    display: none;
+  }
+  .site-footer__headline {
+    font-size: clamp(2.2rem, 6vw, 4.4rem);
+    max-width: 16ch;
+    font-weight: 400;
+  }
+  .site-footer__headline em {
+    font-style: italic;
+    color: var(--gold-2);
+  }
+
+  .site-footer__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding-block: clamp(3rem, 6vw, 4.5rem);
+  }
+  .site-footer__brand {
+    display: flex;
+    justify-content: center;
+  }
+  .site-footer__col {
+    text-align: center;
+  }
+  .site-footer__label {
+    font-family: var(--font-sans);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold-2);
+    margin-bottom: 1.1rem;
+  }
+  .site-footer__col ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+  .site-footer__col a,
+  .site-footer__contact a {
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+    transition: color var(--dur-fast) var(--ease-soft);
+  }
+  .site-footer__col a:hover,
+  .site-footer__contact a:hover {
+    color: var(--gold-2);
+  }
+  .site-footer__contact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  address {
+    font-style: normal;
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 0.3rem;
+  }
+
+  .site-footer__bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+    text-align: center;
+    padding-block: 1.8rem;
+    border-top: 1px solid var(--hairline);
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+  }
+
+  @media (min-width: 720px) {
+    .site-footer__grid {
+      grid-template-columns: 1.3fr 1fr 1fr 1.2fr;
+      text-align: left;
+    }
+    .site-footer__brand { justify-content: flex-start; }
+    .site-footer__col,
+    .site-footer__contact { text-align: left; }
+    .site-footer__bottom {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+</style>

@@ -1,0 +1,301 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Logo from "../components/Logo.astro";
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import gowriPanorama from "../assets/images/gowri-panorama.jpg";
+import pearlKitchen from "../assets/images/pearl-kitchen.jpg";
+import gowriAerial from "../assets/images/gowri-aerial.jpg";
+
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const totalUnits = projects.reduce((sum, p) => sum + (parseInt(p.data.units) || 0), 0);
+
+const values = [
+  {
+    title: "Material Honesty",
+    text: "RCC framing, laterite stone, double-plastered and chemically water-proofed walls — we don't cut corners where they can't be seen.",
+  },
+  {
+    title: "Considered Detail",
+    text: "From granite counters to digital wall tiles, every finish is chosen for durability first, aesthetics second — never the other way round.",
+  },
+  {
+    title: "Liveability",
+    text: "Automated elevators, sound-proofed generators, dual water supply, rainwater harvesting — the systems that make daily life quietly easier.",
+  },
+  {
+    title: "Long-Term Trust",
+    text: "We build in partnership with Lotus Properties, and stand behind every address long after the keys are handed over.",
+  },
+];
+---
+
+<Layout
+  title="About"
+  description="Pranava Builders & Developers — a Mangaluru-based construction studio delivering considered residential and commercial landmarks in partnership with Lotus Properties."
+>
+  <section class="ab-hero">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal="fade">About the Builder</p>
+      <h1 data-reveal="up" style="--reveal-delay:0.1s">
+        Building addresses <em>Mangaluru</em> calls home.
+      </h1>
+      <p class="ab-hero__sub" data-reveal="up" style="--reveal-delay:0.2s">
+        Pranava Builders &amp; Developers is a Mangaluru-based construction studio focused on one
+        thing: delivering residential and commercial spaces that are built to last, not just to sell.
+      </p>
+    </div>
+  </section>
+
+  <section class="ab-story section">
+    <div class="wrap ab-story__grid">
+      <div class="ab-story__media img-reveal" data-reveal="fade">
+        <Image src={gowriAerial} alt="Aerial view of a Pranava-built residential tower amid Mangaluru's greenery" width={1000} height={1150} />
+      </div>
+      <div class="ab-story__copy">
+        <p class="eyebrow" data-reveal="up">Our Story</p>
+        <h2 data-reveal="up" style="--reveal-delay:0.08s">Two landmarks. One standard, carried through both.</h2>
+        <div class="ab-story__prose" data-reveal="up" style="--reveal-delay:0.16s">
+          <p>
+            Every Pranava project begins the same way — with a plot of land in one of Mangaluru's
+            established neighbourhoods, and a commitment to build something that will still feel
+            considered a decade on. We work in close partnership with Lotus Properties, combining
+            their development experience with our own focus on construction quality and honest
+            material choices.
+          </p>
+          <p>
+            <strong>Lotus Pearl</strong> in Anegundi, Bejai brought that philosophy to a mixed-use
+            address — 54 residences layered above 32 retail spaces, built for a neighbourhood that
+            needed both. <strong>Lotus Gowri Shankar</strong> in Urwa took the same standard
+            upward — a 14-storey tower of 42 three-bedroom residences, each designed around light,
+            space, and a view worth waking up to.
+          </p>
+          <p>
+            Different scales, same discipline: reinforced structures, considered interiors, and
+            amenities that quietly do their job. That's the standard we carry into every address
+            that follows.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ab-stats section--tight section--panel">
+    <div class="wrap ab-stats__grid" data-stagger data-stagger-step="0.1">
+      <div class="ab-stat" data-reveal="up">
+        <span data-counter={projects.length}>0</span>
+        <p>Landmark Addresses</p>
+      </div>
+      <div class="ab-stat" data-reveal="up">
+        <span data-counter={totalUnits}>0</span>
+        <p>Homes Delivered</p>
+      </div>
+      <div class="ab-stat" data-reveal="up">
+        <span data-counter="96">0</span>
+        <p>Retail &amp; Residential Units Combined</p>
+      </div>
+      <div class="ab-stat" data-reveal="up">
+        <span data-counter="14">0</span>
+        <p>Storeys, Tallest Address</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ab-values section">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal="up">What We Value</p>
+      <h2 data-reveal="up" style="--reveal-delay:0.08s">The standard behind every address.</h2>
+
+      <div class="ab-values__grid" data-stagger data-stagger-step="0.1">
+        {values.map((v) => (
+          <div class="ab-value" data-reveal="up">
+            <h3>{v.title}</h3>
+            <p>{v.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="ab-partner section section--warm">
+    <div class="wrap ab-partner__grid">
+      <div class="ab-partner__copy" data-reveal="up">
+        <p class="eyebrow">The Partnership</p>
+        <h2>Built alongside Lotus Properties.</h2>
+        <p>
+          Both of our delivered landmarks carry the Lotus name in partnership with Lotus
+          Properties — a collaboration that pairs their development and design experience with
+          Pranava's focus on construction execution, material sourcing, and on-ground quality
+          control. It's a division of expertise that lets each address get the attention it needs,
+          from first foundation to final handover.
+        </p>
+      </div>
+      <div class="ab-partner__media img-reveal" data-reveal="fade" style="--reveal-delay:0.1s">
+        <Image src={pearlKitchen} alt="Modern kitchen interior finished by Pranava Builders & Developers" width={900} height={1000} />
+      </div>
+    </div>
+  </section>
+
+  <section class="ab-cta section--tight">
+    <div class="wrap ab-cta__inner" data-reveal="up">
+      <Logo variant="icon" size={56} />
+      <h2>Considered construction, from foundation to fit-out.</h2>
+      <a href="/contact" class="btn" data-magnetic="12">
+        Start a Conversation <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .ab-hero {
+    padding-block: clamp(8rem, 14vw, 11rem) clamp(3rem, 6vw, 5rem);
+  }
+  .ab-hero h1 {
+    font-size: clamp(2.4rem, 6.5vw, 4.2rem);
+    font-weight: 400;
+    margin-top: 1rem;
+    max-width: 18ch;
+  }
+  .ab-hero h1 em {
+    font-style: italic;
+    color: var(--gold-2);
+  }
+  .ab-hero__sub {
+    margin-top: 1.6rem;
+    max-width: 56ch;
+    color: var(--ink-muted);
+    font-size: 1.02rem;
+    line-height: 1.75;
+  }
+
+  .ab-story__grid {
+    display: grid;
+    gap: 3rem;
+  }
+  .ab-story__media {
+    aspect-ratio: 4/4.6;
+  }
+  .ab-story__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ab-story__copy h2 {
+    font-size: clamp(1.7rem, 3.4vw, 2.3rem);
+    font-weight: 400;
+    margin-top: 0.8rem;
+    max-width: 22ch;
+  }
+  .ab-story__prose {
+    margin-top: 1.8rem;
+    color: var(--ink-muted);
+  }
+  .ab-story__prose p {
+    line-height: 1.85;
+    margin-bottom: 1.2rem;
+  }
+  .ab-story__prose strong {
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+
+  .ab-stats__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+  }
+  .ab-stat {
+    text-align: center;
+  }
+  .ab-stat span {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.5vw, 2.8rem);
+    color: var(--gold-2);
+  }
+  .ab-stat p {
+    margin-top: 0.5rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    max-width: 20ch;
+    margin-inline: auto;
+  }
+
+  .ab-values h2 {
+    font-size: clamp(1.9rem, 4vw, 2.5rem);
+    font-weight: 400;
+    margin-top: 0.8rem;
+    max-width: 20ch;
+    margin-bottom: 3rem;
+  }
+  .ab-values__grid {
+    display: grid;
+    gap: 2.2rem;
+    border-top: 1px solid var(--hairline);
+    padding-top: 2.5rem;
+  }
+  .ab-value h3 {
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--gold-2);
+    margin-bottom: 0.7rem;
+  }
+  .ab-value p {
+    color: var(--ink-muted);
+    line-height: 1.7;
+    font-size: 0.92rem;
+  }
+
+  .ab-partner__grid {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+  .ab-partner__copy h2 {
+    font-size: clamp(1.7rem, 3.4vw, 2.3rem);
+    font-weight: 400;
+    margin-top: 0.8rem;
+    max-width: 18ch;
+  }
+  .ab-partner__copy p {
+    margin-top: 1.4rem;
+    color: var(--ink-soft);
+    line-height: 1.8;
+    max-width: 50ch;
+  }
+  .ab-partner__media {
+    aspect-ratio: 4/4.4;
+  }
+  .ab-partner__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ab-cta__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.6rem;
+    text-align: center;
+    padding-block: 2.5rem;
+    border-top: 1px solid var(--hairline);
+  }
+  .ab-cta__inner h2 {
+    font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+    font-weight: 400;
+    max-width: 20ch;
+  }
+
+  @media (min-width: 640px) {
+    .ab-stats__grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (min-width: 780px) {
+    .ab-story__grid { grid-template-columns: 0.9fr 1.1fr; align-items: center; }
+    .ab-values__grid { grid-template-columns: repeat(4, 1fr); }
+    .ab-partner__grid { grid-template-columns: 1.1fr 0.9fr; }
+  }
+</style>
